@@ -1,3 +1,6 @@
+mod add;
+mod task;
+
 use clap::{Parser, Subcommand};
 
 // 1. This is the main structure for your entire CLI app
@@ -48,7 +51,9 @@ fn main() {
     }
 
     match args.command {
-        Commands::Add {name, force} => print!("Adding"),
+        Commands::Add {name, force} => {
+            add::CreateTask(Some(name), force);
+        },
         Commands::Remove {task_id} => print!("removing"),
         Commands::Complete {task_id} => print!("Completing"),
         Commands::Fetch => print!("Fetchiing"),
