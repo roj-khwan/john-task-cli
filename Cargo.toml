@@ -6,4 +6,7 @@ edition = "2024"
 [dependencies]
 chrono = "0.4.45"
 clap = { version = "4.4", features = ["derive"] }
-inquire = "0.9.4"
+directories = "6.0.0"
+inquire = { version = "0.9.4", features = ["date"] }
+rusqlite = { version = "0.40.1", features = ["chrono"] }
+uuid = { version = "1.24.0", features = ["fast-rng", "v4"] }
