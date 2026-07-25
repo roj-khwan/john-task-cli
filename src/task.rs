@@ -73,3 +73,13 @@ impl FromSql for TaskCate {
         }
     }
 }
+
+pub struct TaskMenu<'a>(pub &'a Task);
+
+impl<'a> fmt::Display for TaskMenu<'a> {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let cate_tag = format!("[{}]", self.0.category);
+        let desc = if self.0.desc.trim().is_empty() {"***"} else {&self.0.desc};
+        write!(f, "{:10} {:16} {}", cate_tag, self.0.name, desc)
+    }
+}

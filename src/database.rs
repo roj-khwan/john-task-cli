@@ -81,7 +81,7 @@ pub fn sql_fetch_task (
             session_end: row.get(9)?,            
         })
     })?;
-
+    
     let mut tasks = Vec::new();
     for task in task_iter {
         let task = task?;
@@ -89,4 +89,19 @@ pub fn sql_fetch_task (
     }
 
     Ok(tasks)
+}
+
+pub fn sql_remove_task (
+    conn: &Connection,
+    id: String
+) -> Result<usize, rusqlite::Error> {
+    let row_del = conn.execute(
+        "DELETE FROM tasks
+        WHERE id = ?1",
+        params![
+            id,
+        ]
+    )?;
+
+    Ok(row_del) 
 }

@@ -1,4 +1,5 @@
 mod add;
+mod remove;
 mod task;
 mod database;
 
@@ -29,9 +30,7 @@ enum Commands {
     },
     /// Remove task
     #[command(alias="r")]
-    Remove {
-        task_id: i32,
-    },
+    Remove,
     /// Complete task
     #[command(alias="c")]
     Complete {
@@ -69,8 +68,20 @@ fn main() {
                 }
             }
         }
-        Some(Commands::Remove {task_id}) => {
+        Some(Commands::Remove) => {
+            let tasks = database::sql_fetch_task(&conn);
 
+            let del_task = remove::remove_task(tasks.expect("Task List Error!!!")); 
+
+            let ret = match del_task.clone() {
+                Some(t) => database::sql_remove_task(&conn, del_task.unwrap().id).unwrap_or(0),
+                None => 0,
+            };
+
+            match ret {
+                0 => println!("Task remove failed"),
+                _ => println!("Task remove successful!\nRemove {} tasks!", ret),
+            }
         }
         Some(Commands::Complete {task_id}) => {
 
