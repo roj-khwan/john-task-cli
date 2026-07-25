@@ -1,21 +1,9 @@
-use directories::ProjectDirs;
-use rusqlite::{params, Connection, Result};
-use std::fs;
-use std::path::PathBuf;
+use rusqlite::{params, connection, result};
 use crate::task;
-
-fn get_db_path() -> PathBuf {
-    let proj_dirs = ProjectDirs::from("io", "manhattan-femboy", "john_task_cli")
-        .expect("Could not find system data directory");
-    
-    let data_dir = proj_dirs.data_dir();
-    fs::create_dir_all(data_dir).expect("Failed to create data directory");
-    
-    data_dir.join("tasks.db")
-}
+use crate::file;
 
 pub fn init_db() -> Result<Connection> {
-    let db_path = get_db_path();
+    let db_path = file::get_file_path("task.db");
     let conn = Connection::open(&db_path)?;
 
     //Incase not exist
