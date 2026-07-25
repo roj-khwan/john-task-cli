@@ -1,5 +1,6 @@
 mod add;
 mod remove;
+mod clear;
 mod task;
 mod database;
 
@@ -36,10 +37,13 @@ enum Commands {
     Complete {
         task_id: i32,
     },
+    #[command(alias="cl")]
+    Clear,
     /// Fetch task
     #[command(alias="f")]
     Fetch,
     /// List all tasks
+    #[command(alias="l")]
     List,
 }
 
@@ -74,7 +78,7 @@ fn main() {
             let del_task = remove::remove_task(tasks.expect("Task List Error!!!")); 
 
             let ret = match del_task.clone() {
-                Some(t) => database::sql_remove_task(&conn, del_task.unwrap().id).unwrap_or(0),
+                Some(t) => database::sql_remove_task(&conn, t.id).unwrap_or(0),
                 None => 0,
             };
 
@@ -86,12 +90,31 @@ fn main() {
         Some(Commands::Complete {task_id}) => {
 
         }
+        Some(Commands::Clear) => {
+            let confirm = clear::clear_tasks_confirmation(args.force);
+
+            let ret = conn.execute(
+                "DELETE FROM tasks", 
+                ()
+            ); 
+
+            match ret.unwrap() {
+                0 => println!("Clearing failed!?!"),
+                x => println!("All {} lines clear!~ Hope that wasn't something important...", x),
+            }
+        }
         Some(Commands::Fetch) => {
         }
-        Some(Commands::List) => {
-            let tasks = database::sql_fetch_task(&conn);
+        Some(Commands::List) => 'block: {
+            let tasks = database::sql_fetch_task(&conn)
+                .unwrap_or_default();
 
-            for task in tasks.unwrap() {
+            if tasks.is_empty() {
+                println!("As empty as my stomach!");
+                break 'block;
+            }
+
+            for task in tasks {
                 println!("{:16} {:8} {}", task.name, task.category, task.due_date.unwrap_or_default());
             }
         }
