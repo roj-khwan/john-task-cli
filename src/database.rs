@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use crate::task;
 
 fn get_db_path() -> PathBuf {
-    let proj_dirs = ProjectDirs::from("com", "MyCompany", "TaskManager")
+    let proj_dirs = ProjectDirs::from("io", "manhattan-femboy", "john_task_cli")
         .expect("Could not find system data directory");
     
     let data_dir = proj_dirs.data_dir();

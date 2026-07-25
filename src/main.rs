@@ -55,7 +55,17 @@ fn main() {
         Some(Commands::Add {name}) => {
             let task = add::create_task(name, args.force)
                 .unwrap();
-            database::sql_insert_task(&conn, task);
+            let sql_ret = database::sql_insert_task(&conn, task.clone());
+            match sql_ret {
+                Ok(ret) => {
+                    println!("Yippee! Successfully add {ret} task!");
+                    println!("{}", task);
+                }
+                Err(e) =>{
+                    println!("Nya!? Something gone wrong!");
+                    println!("{e}");
+                }
+            }
         }
         Some(Commands::Remove {task_id}) => {
 
@@ -69,7 +79,17 @@ fn main() {
         None => {
             let task = add::create_task(None, args.force)
                 .unwrap();
-            database::sql_insert_task(&conn, task);
+            let sql_ret = database::sql_insert_task(&conn, task.clone());
+            match sql_ret {
+                Ok(ret) => {
+                    println!("Yippee! Successfully add {ret} tasks!");
+                    println!("{}", task);
+                }
+                Err(e) =>{
+                    println!("Nya!? Something gone wrong!");
+                    println!("{e}");
+                }
+            }
         }
     }
 }
