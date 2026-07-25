@@ -33,7 +33,8 @@ pub struct Task {
 
 impl fmt::Display for TaskCate {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:?}", self)
+        let s = format!("{:?}", self);
+        f.pad(&s)
     }
 }
 

@@ -40,6 +40,8 @@ enum Commands {
     /// Fetch task
     #[command(alias="f")]
     Fetch,
+    /// List all tasks
+    List,
 }
 
 fn main() {
@@ -74,7 +76,13 @@ fn main() {
 
         }
         Some(Commands::Fetch) => {
+        }
+        Some(Commands::List) => {
+            let tasks = database::sql_fetch_task(&conn);
 
+            for task in tasks.unwrap() {
+                println!("{:16} {:8} {}", task.name, task.category, task.due_date.unwrap_or_default());
+            }
         }
         None => {
             let task = add::create_task(None, args.force)

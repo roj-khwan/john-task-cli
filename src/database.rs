@@ -62,3 +62,31 @@ pub fn sql_insert_task (
 
     Ok(row_insert)
 }
+
+pub fn sql_fetch_task (
+    conn: &Connection,
+) -> Result<Vec<task::Task>, rusqlite::Error> {
+    let mut stmt = conn.prepare("SELECT id, name, desc, category, create_date, priority, parent_id, due_date, session_start, session_end FROM tasks")?;
+    let task_iter = stmt.query_map([], |row| {
+        Ok(task::Task {
+            id: row.get(0)?,            
+            name: row.get(1)?,            
+            desc: row.get(2)?,            
+            category: row.get(3)?,            
+            create_date: row.get(4)?,            
+            priority: row.get(5)?,            
+            parent_id: row.get(6)?,            
+            due_date: row.get(7)?,            
+            session_start: row.get(8)?,            
+            session_end: row.get(9)?,            
+        })
+    })?;
+
+    let mut tasks = Vec::new();
+    for task in task_iter {
+        let task = task?;
+        tasks.push(task);
+    }
+
+    Ok(tasks)
+}
