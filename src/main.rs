@@ -3,6 +3,7 @@ mod remove;
 mod clear;
 mod task;
 mod database;
+mod file;
 
 use clap::{Parser, Subcommand};
 
@@ -15,6 +16,7 @@ struct Cli {
     command: Option<Commands>,
 
     // You can still have global flags here if you want (like a global --verbose)
+    // TODO make verbose work
     #[arg(short, long, global = true)]
     verbose: bool,
 
@@ -58,6 +60,7 @@ fn main() {
 
     match args.command {
         Some(Commands::Add {name}) => {
+            // TODO make force usable
             let task = add::create_task(name, args.force)
                 .unwrap();
             let sql_ret = database::sql_insert_task(&conn, task.clone());
@@ -73,6 +76,7 @@ fn main() {
             }
         }
         Some(Commands::Remove) => {
+            // TODO make force mean something
             let tasks = database::sql_fetch_task(&conn);
 
             let del_task = remove::remove_task(tasks.expect("Task List Error!!!")); 
@@ -88,6 +92,7 @@ fn main() {
             }
         }
         Some(Commands::Complete {task_id}) => {
+            // TODO make complete
 
         }
         Some(Commands::Clear) => {
@@ -104,6 +109,11 @@ fn main() {
             }
         }
         Some(Commands::Fetch) => {
+            // TODO check user status
+            // TODO choose task accordin to status
+            // TODO 
+            // if task display
+            // else choose new
         }
         Some(Commands::List) => 'block: {
             let tasks = database::sql_fetch_task(&conn)
